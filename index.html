@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,17 +26,27 @@
         body {
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
+            overflow-x: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
             color: var(--text-color);
+            padding: 1rem;
+        }
+
+        /* Mobile-first responsive adjustments */
+        @media (max-height: 600px) {
+            body {
+                overflow-y: auto;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
         }
 
         /* Ambient Background Animations */
         .bg-shapes {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
@@ -54,24 +63,24 @@
         }
 
         .shape:nth-child(1) {
-            width: 150px;
-            height: 150px;
+            width: clamp(80px, 15vw, 150px);
+            height: clamp(80px, 15vw, 150px);
             top: 10%;
             left: 10%;
             animation-duration: 25s;
         }
 
         .shape:nth-child(2) {
-            width: 200px;
-            height: 200px;
+            width: clamp(100px, 20vw, 200px);
+            height: clamp(100px, 20vw, 200px);
             bottom: 20%;
             right: 10%;
             animation-duration: 30s;
         }
 
         .shape:nth-child(3) {
-            width: 100px;
-            height: 100px;
+            width: clamp(60px, 10vw, 100px);
+            height: clamp(60px, 10vw, 100px);
             top: 40%;
             left: 50%;
             animation-duration: 35s;
@@ -95,13 +104,14 @@
         #game-stage {
             position: relative;
             width: 100%;
-            height: 100%;
+            max-width: 100%;
             z-index: 10;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             transition: opacity 1s ease;
+            padding: 1rem;
         }
 
         #game-stage.hidden {
@@ -114,29 +124,32 @@
             background: var(--glass-bg);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            padding: 2rem;
+            padding: clamp(1rem, 4vw, 2rem);
             border-radius: 20px;
             border: 1px solid var(--glass-border);
             text-align: center;
             box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             animation: fadeIn 1s ease-out;
+            width: 100%;
+            max-width: 500px;
         }
 
         .instructions h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
+            font-size: clamp(2rem, 8vw, 3rem);
             color: var(--text-color);
             margin-bottom: 0.5rem;
         }
 
         .instructions p {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            line-height: 1.4;
         }
 
         .score-board {
             margin-top: 1rem;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
             font-weight: 600;
             color: var(--primary-color);
         }
@@ -146,7 +159,6 @@
             position: absolute;
             font-size: 2.5rem;
             color: #d62828;
-            /* Slightly darker to blend but identifiable if looked for */
             cursor: pointer;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             opacity: 0.8;
@@ -158,8 +170,6 @@
             transform: scale(1.2);
             color: #ff0000;
         }
-
-        /* Random positions for hearts (will be set by JS mostly, but examples here) */
 
         @keyframes pulse-soft {
             0% {
@@ -201,6 +211,7 @@
             left: 50%;
             transform: translate(-50%, -50%);
             width: 100%;
+            padding: 1rem;
         }
 
         #envelope-stage.visible {
@@ -219,8 +230,8 @@
         }
 
         .envelope {
-            width: 300px;
-            height: 200px;
+            width: clamp(250px, 80vw, 300px);
+            height: clamp(167px, 53vw, 200px);
             background: #ff4d6d;
             border-radius: 10px;
             position: relative;
@@ -238,10 +249,9 @@
             left: 0;
             width: 0;
             height: 0;
-            border-left: 150px solid transparent;
-            border-right: 150px solid transparent;
-            border-top: 110px solid #ff758f;
-            /* Lighter shade */
+            border-left: clamp(125px, 40vw, 150px) solid transparent;
+            border-right: clamp(125px, 40vw, 150px) solid transparent;
+            border-top: clamp(92px, 29vw, 110px) solid #ff758f;
             transform-origin: top;
             transition: transform 0.6s ease 0.5s, z-index 0.2s;
             z-index: 5;
@@ -253,15 +263,15 @@
             left: 0;
             width: 0;
             height: 0;
-            border-left: 150px solid transparent;
-            border-right: 150px solid transparent;
-            border-bottom: 200px solid #ff4d6d;
+            border-left: clamp(125px, 40vw, 150px) solid transparent;
+            border-right: clamp(125px, 40vw, 150px) solid transparent;
+            border-bottom: clamp(167px, 53vw, 200px) solid #ff4d6d;
             z-index: 3;
         }
 
         .letter-preview {
-            width: 260px;
-            height: 180px;
+            width: clamp(217px, 69vw, 260px);
+            height: clamp(150px, 48vw, 180px);
             background: white;
             position: absolute;
             bottom: 0;
@@ -271,19 +281,19 @@
         }
 
         .seal {
-            width: 40px;
-            height: 40px;
+            width: clamp(35px, 10vw, 40px);
+            height: clamp(35px, 10vw, 40px);
             background: #d00000;
             border-radius: 50%;
             position: absolute;
-            top: 80px;
-            left: 130px;
+            top: clamp(67px, 21vw, 80px);
+            left: clamp(108px, 35vw, 130px);
             z-index: 6;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #ffcccb;
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
             font-weight: bold;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
             transition: opacity 0.5s ease;
@@ -306,13 +316,13 @@
         }
 
         .open-btn {
-            margin-top: 3rem;
-            padding: 1rem 3rem;
+            margin-top: 2rem;
+            padding: clamp(0.8rem, 3vw, 1rem) clamp(2rem, 8vw, 3rem);
             background: white;
             color: var(--primary-color);
             border: none;
             border-radius: 50px;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
             font-weight: bold;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
@@ -341,6 +351,7 @@
             align-items: center;
             opacity: 0;
             transition: opacity 0.5s ease;
+            padding: 1rem;
         }
 
         #letter-view.active {
@@ -350,9 +361,10 @@
 
         .love-letter {
             background: #fff;
-            width: 90%;
+            width: 100%;
             max-width: 600px;
-            padding: 3rem;
+            max-height: 90vh;
+            padding: clamp(1.5rem, 5vw, 3rem);
             border-radius: 5px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             position: relative;
@@ -360,6 +372,7 @@
             line-height: 25px;
             transform: scale(0.8);
             transition: transform 0.5s ease;
+            overflow-y: auto;
         }
 
         #letter-view.active .love-letter {
@@ -368,17 +381,17 @@
 
         .love-letter h2 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
             color: var(--primary-color);
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .love-letter p {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
             color: #333;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
             line-height: 1.6;
         }
 
@@ -386,11 +399,12 @@
             position: absolute;
             top: 10px;
             right: 15px;
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
             cursor: pointer;
             color: #aaa;
             background: none;
             border: none;
+            padding: 5px;
         }
 
         .close-btn:hover {
@@ -402,7 +416,7 @@
             position: absolute;
             pointer-events: none;
             animation: sparkleAnim 0.8s ease-out forwards;
-            font-size: 20px;
+            font-size: clamp(16px, 4vw, 20px);
             color: gold;
         }
 
@@ -415,6 +429,149 @@
             100% {
                 transform: scale(2) rotate(180deg);
                 opacity: 0;
+            }
+        }
+
+        /* Additional Styles for Hiding Spots */
+        .hiding-spots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+            gap: clamp(1rem, 3vw, 2rem);
+            max-width: 100%;
+            width: 100%;
+            padding: 10px;
+            z-index: 15;
+            perspective: 1000px;
+            justify-items: center;
+        }
+
+        /* Mobile optimization for grid */
+        @media (max-width: 480px) {
+            .hiding-spots-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .hiding-spots-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+        }
+
+        .hiding-spot {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s;
+            position: relative;
+            user-select: none;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hiding-spot:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        .hiding-spot.shaking {
+            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+            color: #ccc;
+            cursor: default;
+        }
+
+        .hiding-spot.revealed {
+            animation: popOpen 0.5s ease forwards;
+            pointer-events: none;
+        }
+
+        .hidden-heart-popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: #ff0000;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .pop-anim {
+            animation: popHeart 1s ease forwards;
+        }
+
+        @keyframes shake {
+            10%, 90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+
+            20%, 80% {
+                transform: translate3d(2px, 0, 0);
+            }
+
+            30%, 50%, 70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+
+            40%, 60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+
+        @keyframes popOpen {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes popHeart {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translate(-50%, -150%) scale(2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -300%) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        .hiding-spot {
+            min-height: 60px;
+            min-width: 60px;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .hiding-spot:active {
+                transform: scale(1.1) translateY(-5px);
+            }
+            
+            .envelope-container:active {
+                transform: scale(1.05);
+            }
+            
+            .open-btn:active {
+                transform: translateY(-3px);
             }
         }
     </style>
@@ -474,124 +631,6 @@
     </div>
 </div>
 
-<style>
-    /* Additional Styles for Hiding Spots */
-    .hiding-spots-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2rem;
-        max-width: 800px;
-        padding: 20px;
-        z-index: 15;
-        perspective: 1000px;
-    }
-
-    .hiding-spot {
-        font-size: 3.5rem;
-        cursor: pointer;
-        transition: transform 0.3s ease, opacity 0.3s;
-        position: relative;
-        user-select: none;
-        filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
-    }
-
-    .hiding-spot:hover {
-        transform: scale(1.1) translateY(-5px);
-    }
-
-    .hiding-spot.shaking {
-        animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
-        color: #ccc;
-        /* Fade out slightly to show checked */
-        cursor: default;
-    }
-
-    .hiding-spot.revealed {
-        animation: popOpen 0.5s ease forwards;
-        pointer-events: none;
-    }
-
-    .hidden-heart-popup {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0);
-        font-size: 2rem;
-        color: #ff0000;
-        pointer-events: none;
-        z-index: 20;
-    }
-
-    .pop-anim {
-        animation: popHeart 1s ease forwards;
-    }
-
-    @keyframes shake {
-
-        10%,
-        90% {
-            transform: translate3d(-1px, 0, 0);
-        }
-
-        20%,
-        80% {
-            transform: translate3d(2px, 0, 0);
-        }
-
-        30%,
-        50%,
-        70% {
-            transform: translate3d(-4px, 0, 0);
-        }
-
-        40%,
-        60% {
-            transform: translate3d(4px, 0, 0);
-        }
-    }
-
-    @keyframes popOpen {
-        0% {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        50% {
-            transform: scale(1.2);
-            opacity: 0.8;
-        }
-
-        100% {
-            transform: scale(0);
-            opacity: 0;
-        }
-    }
-
-    @keyframes popHeart {
-        0% {
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-        }
-
-        50% {
-            transform: translate(-50%, -150%) scale(2);
-            opacity: 1;
-        }
-
-        100% {
-            transform: translate(-50%, -300%) scale(0);
-            opacity: 0;
-        }
-    }
-
-    /* Adjust game stage layout for grid */
-    #game-stage {
-        display: flex;
-        /* Ensure flex for centering */
-    }
-</style>
-
 <script>
     let heartsFound = 0;
     const totalHearts = 3;
@@ -609,8 +648,14 @@
         // Shuffle items
         hidingItems.sort(() => Math.random() - 0.5);
 
-        // Limit to maybe 12 items on screen for clean look
-        const displayItems = hidingItems.slice(0, 12);
+        // Adjust number of items based on screen size
+        const screenWidth = window.innerWidth;
+        let numItems = 12;
+        if (screenWidth < 480) numItems = 8;
+        if (screenWidth < 320) numItems = 6;
+
+        // Limit items for clean look
+        const displayItems = hidingItems.slice(0, numItems);
 
         // Pick 3 random indices to hold hearts
         let heartIndices = new Set();
@@ -655,8 +700,6 @@
         } else {
             // EMPTY
             element.classList.add('shaking');
-            // Optional: Change emoji to empty/sad or just fade
-            // element.style.opacity = '0.5';
         }
     }
 
@@ -713,8 +756,6 @@
             conf.style.animation = `float ${Math.random() * 3 + 2}s linear forwards`;
             document.body.appendChild(conf);
             setTimeout(() => conf.remove(), 5000);
-
-
         }
     }
 </script>
